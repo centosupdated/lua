@@ -12,7 +12,7 @@
 
 Name:           lua
 Version:        %{major_version}.4
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        Powerful light-weight programming language
 Group:          Development/Languages
 License:        MIT
@@ -45,6 +45,7 @@ Patch10:        lua-5.3.4-bug4.patch
 Patch11:        lua-5.3.4-bug5.patch
 Patch12:        lua-5.3.4-bug6.patch
 Patch13:	lua-5-3.4-upvaluejoin.patch
+Patch14:	lua-5.4.1-bug11.patch
 
 BuildRequires:  automake autoconf libtool readline-devel ncurses-devel
 Requires:       lua-libs = %{version}-%{release}
@@ -102,6 +103,7 @@ mv src/luaconf.h src/luaconf.h.template.in
 %patch11 -p1 -b .bug5
 %patch12 -p1 -b .bug6
 %patch13 -p1 -b .upvaluejoin
+%patch14 -p1 -b .bug11
 # Put proper version in configure.ac, patch0 hardcodes 5.3.0
 sed -i 's|5.3.0|%{version}|g' configure.ac
 autoreconf -ifv
@@ -224,6 +226,9 @@ install -Dpm 0644 %{SOURCE1000} $RPM_BUILD_ROOT/%{macrosdir}/macros.lua
 
 
 %changelog
+* Mon Aug 02 2019 Florian Festi <ffesti@redhat.com> - 5.3.4-12
+- Fix segfault in getlocal and setlocal (#1880445)
+
 * Mon Jun 03 2019 Florian Festi <ffesti@redhat.com> - 5.3.4-11
 - Fix use after free in lua_upvaluejoin (#1670167)
 
